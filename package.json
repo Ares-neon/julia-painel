@@ -1,0 +1,8 @@
+{
+  "name": "julia-painel",
+  "private": true,
+  "description": "Painel do studio Julia Avila Beauty. O site e HTML puro em site/ e nao tem build; esta dependencia existe so para a funcao que envia as notificacoes.",
+  "dependencies": {
+    "web-push": "^3.6.7"
+  }
+}

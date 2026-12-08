@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E8D9A8">
+<meta name="robots" content="noindex">
+<title>Confirmar horário · Julia Avila Beauty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fundo:#FBF7EC; --papel:#FFF; --ouro-palido:#F3E8CC; --ouro-claro:#E8D9A8;
+  --ouro:#D4B863; --ouro-forte:#B8942F; --escuro:#3A3128; --apagado:#8C7B5E; --linha:#EFE5CE;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--escuro);
+  background:radial-gradient(120% 80% at 50% 0%, #F6EDD6 0%, #E8D9A8 55%, #DDCB99 100%);
+  min-height:100dvh;display:grid;place-items:center;padding:20px;line-height:1.5;
+}
+.caixa{
+  width:100%;max-width:400px;background:var(--papel);border-radius:24px;
+  padding:34px 26px;text-align:center;box-shadow:0 26px 60px rgba(139,110,32,.24)
+}
+.logotipo{
+  width:100%;max-width:230px;display:block;margin:0 auto 6px;border-radius:16px;
+  box-shadow:0 8px 22px rgba(30,42,74,.25)
+}
+h1{font-family:Fraunces,Georgia,serif;font-size:23px;font-weight:600;letter-spacing:-.01em}
+.marca{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--apagado);margin-top:4px}
+.cartao{
+  background:var(--ouro-palido);border-radius:16px;padding:20px 16px;margin:24px 0 22px;
+  border:1px solid rgba(184,148,47,.2)
+}
+.cartao .servico{font-family:Fraunces,serif;font-size:19px;margin-bottom:10px}
+.cartao .quando{font-size:15px;font-weight:600}
+.cartao .hora{font-family:Fraunces,serif;font-size:34px;line-height:1.1;margin-top:6px;color:var(--ouro-forte)}
+.cartao .onde{
+  margin-top:14px;padding-top:12px;border-top:1px solid rgba(184,148,47,.28);
+  font-size:13.5px;line-height:1.45
+}
+.cartao .onde a{color:var(--ouro-forte);font-weight:600;text-decoration:none}
+.btn{
+  display:block;width:100%;padding:15px;border-radius:14px;font-weight:600;font-size:15.5px;
+  border:0;cursor:pointer;font-family:inherit;color:var(--escuro);
+  background:linear-gradient(140deg,var(--ouro-claro),var(--ouro));
+  box-shadow:0 5px 16px rgba(184,148,47,.3);transition:transform .12s
+}
+.btn:active{transform:scale(.985)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.vazado{background:none;box-shadow:none;border:1.5px solid var(--linha);
+  color:var(--apagado);margin-top:10px;font-size:14px;padding:13px}
+.recado{font-size:13.5px;color:var(--apagado);margin-top:18px}
+.selo{
+  display:inline-block;padding:7px 16px;border-radius:30px;font-size:13.5px;font-weight:600;
+  background:#E8F5EC;color:#2C7A52;margin-bottom:6px
+}
+.selo.frio{background:#F1EDE3;color:var(--apagado)}
+.grande{font-family:Fraunces,serif;font-size:44px;line-height:1;margin-bottom:12px}
+
+/* ---------- a comemoracao ---------- */
+.festa{position:relative;height:120px;margin:10px 0 4px;display:grid;place-items:center}
+.certinho{width:96px;height:96px}
+/* so o aro gira, para o traco comecar no topo — girar o SVG inteiro deitaria o ✓ */
+.certinho .aro{
+  fill:none;stroke:var(--ouro);stroke-width:5;stroke-linecap:round;
+  transform:rotate(-90deg);transform-origin:50% 50%;
+  stroke-dasharray:283;stroke-dashoffset:283;animation:desenhaAro .7s ease-out forwards
+}
+/* dasharray 60 = o comprimento real do traco (19,8 + 39,6). Menor que isso deixa
+   um pedaco do ✓ ja desenhado antes da animacao comecar. */
+.certinho .risco{
+  fill:none;stroke:var(--ouro-forte);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:60;stroke-dashoffset:60;animation:desenhaRisco .45s .55s ease-out forwards
+}
+@keyframes desenhaAro{to{stroke-dashoffset:0}}
+@keyframes desenhaRisco{to{stroke-dashoffset:0}}
+
+.estrela{
+  position:absolute;left:50%;top:50%;font-size:18px;pointer-events:none;
+  opacity:0;animation:voa 1.5s ease-out forwards
+}
+@keyframes voa{
+  0%   {opacity:0; transform:translate(-50%,-50%) scale(.2) rotate(0deg)}
+  18%  {opacity:1}
+  100% {opacity:0;
+        transform:translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--giro))}
+}
+@media (prefers-reduced-motion: reduce){
+  .certinho .aro,.certinho .risco{animation:none;stroke-dashoffset:0}
+  .estrela{display:none}
+}
+</style>
+</head>
+<body>
+<div class="caixa" id="caixa">
+  <div class="recado">carregando…</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* Mesmas duas linhas do painel. A chave publicavel nao da acesso a nada:
+   as tabelas continuam fechadas, e esta pagina so alcanca duas funcoes que
+   devolvem primeiro nome, servico e horario. */
+const SUPABASE_URL = "https://wpbfgbnxctthjliyncnu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_dSFAje6qT5ijCpsKgacBaQ_-vXJvnhL";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Endereco do studio. Se mudar, trocar tambem em index.html.
+const ENDERECO = "Rua Amador Bueno 26 Conj. 74, Centro - Santos/SP";
+const MAPA = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(ENDERECO);
+
+const esc = t => String(t ?? "").replace(/[&<>"']/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// O horario e de Santos: celular com fuso trocado (viagem, configuracao errada)
+// mostrava a hora errada para a cliente.
+const FUSO = { timeZone: "America/Sao_Paulo" };
+
+const caixa = document.getElementById("caixa");
+const token = new URLSearchParams(location.search).get("t");
+
+const CABECA = `<img class="logotipo" src="logo.png" alt="Julia Ávila Beauty Studio">`;
+
+function tela(html){ caixa.innerHTML = CABECA + html; }
+
+function recado(titulo, texto, emoji){
+  tela(`<div style="margin-top:26px">
+    ${emoji ? `<div class="grande">${emoji}</div>` : ""}
+    <h1 style="font-size:20px">${titulo}</h1>
+    <div class="recado">${texto}</div></div>`);
+}
+
+async function carregar(){
+  if(!token) return recado("Link incompleto",
+    "Peça para a Julia mandar o link de novo.", "🔗");
+
+  const { data, error } = await sb.rpc("ver_convite", { p_token: token });
+  if(error || !data) return recado("Não encontramos esse horário",
+    "O link pode ter expirado. Chame a Julia no WhatsApp.", "🔎");
+
+  if(data.status === "confirmado") return jaConfirmado(data);
+  if(data.status !== "agendado") return recado("Esse horário não está mais aberto",
+    "Fale com a Julia para remarcar.", "🕊️");
+
+  const quando = new Date(data.inicio);
+  tela(`
+    <div class="cartao">
+      <div class="servico">${esc(data.servico)}</div>
+      <div class="quando">${quando.toLocaleDateString("pt-BR",
+        {...FUSO, weekday:"long", day:"numeric", month:"long"})}</div>
+      <div class="hora">${quando.toLocaleTimeString("pt-BR",{...FUSO, hour:"2-digit",minute:"2-digit"})}</div>
+      <div class="onde">📍 ${ENDERECO}<br>
+        <a href="${MAPA}" target="_blank" rel="noopener">Ver no mapa</a></div>
+    </div>
+    <p style="font-size:15px;margin-bottom:18px">Oi, ${esc(data.nome)}! Confirma que você vem?</p>
+    <button class="btn" id="sim">Sim, confirmo minha presença</button>
+    <button class="btn vazado" id="nao">Não vou conseguir ir</button>
+    <div class="recado">A Julia recebe sua resposta na hora.</div>`);
+
+  document.getElementById("sim").onclick = () => responder(true);
+  document.getElementById("nao").onclick = () => responder(false);
+}
+
+function jaConfirmado(data){
+  const quando = new Date(data.inicio);
+  tela(`<div style="margin-top:22px">
+    <div class="selo">✓ Presença confirmada</div>
+    <div class="cartao" style="margin-top:16px">
+      <div class="servico">${esc(data.servico)}</div>
+      <div class="quando">${quando.toLocaleDateString("pt-BR",
+        {...FUSO, weekday:"long", day:"numeric", month:"long"})}</div>
+      <div class="hora">${quando.toLocaleTimeString("pt-BR",{...FUSO, hour:"2-digit",minute:"2-digit"})}</div>
+      <div class="onde">📍 ${ENDERECO}<br>
+        <a href="${MAPA}" target="_blank" rel="noopener">Ver no mapa</a></div>
+    </div>
+    <div class="recado">Até lá! Se precisar mudar, chame a Julia no WhatsApp.</div></div>`);
+}
+
+async function responder(vou){
+  document.querySelectorAll("button").forEach(b => { b.disabled = true; });
+  const { data, error } = await sb.rpc("confirmar_presenca", { p_token: token, p_vou: vou });
+
+  if(error || !data?.ok){
+    return recado("Não conseguimos registrar",
+      "Tente de novo ou chame a Julia no WhatsApp.", "⚠️");
+  }
+  if(vou){
+    comemorar();
+  } else {
+    recado("Tudo bem, avisamos a Julia",
+      "Seu horário foi liberado. Quando quiser remarcar, é só chamar.", "💛");
+  }
+}
+
+/* O ✓ se desenha e as estrelinhas saem voando. Sem biblioteca: 18 spans e CSS. */
+function comemorar(){
+  const estrelas = Array.from({length:18}, (_,i) => {
+    const angulo = (i / 18) * Math.PI * 2 + Math.random() * 0.4;
+    const distancia = 70 + Math.random() * 55;
+    const simbolo = ["✨","⭐","💛","✦"][i % 4];
+    return `<span class="estrela" style="
+      --x:${Math.cos(angulo)*distancia}px;
+      --y:${Math.sin(angulo)*distancia}px;
+      --giro:${Math.round(Math.random()*540 - 270)}deg;
+      animation-delay:${(0.5 + Math.random()*0.35).toFixed(2)}s;
+      font-size:${(13 + Math.random()*11).toFixed(0)}px">${simbolo}</span>`;
+  }).join("");
+
+  tela(`
+    <div class="festa">
+      ${estrelas}
+      <svg class="certinho" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="aro" cx="50" cy="50" r="45"/>
+        <!-- traco deslocado para a tinta (com a ponta arredondada) ficar exatamente
+             no centro do circulo: sem isso ele desce 1,5 e desalinha -->
+        <path class="risco" d="M29.5 50.5 L43.5 64.5 L70.5 35.5"/>
+      </svg>
+    </div>
+    <h1 style="font-size:21px">Presença confirmada!</h1>
+    <div class="recado" style="font-size:14.5px">
+      Obrigada por avisar — isso ajuda demais a Julia a se organizar.<br>
+      Seu horário está guardado. Até lá! 💛
+    </div>`);
+}
+
+carregar();
+</script>
+</body>
+</html>

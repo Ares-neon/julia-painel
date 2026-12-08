@@ -1,0 +1,6 @@
+# Local Netlify folder
+.netlify
+vapid.json
+segredo-push.txt
+node_modules/
+manutencao.sql
