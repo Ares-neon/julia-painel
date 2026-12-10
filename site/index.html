@@ -1162,7 +1162,7 @@ function mandarConvite(){
   zap(a.clientes?.telefone,
     `Oi ${primeiroNome(a.clientes?.nome)}! Seu horário de `
     + `${(a.servicos?.nome||"atendimento").toLowerCase()} está marcado para ${quando} às `
-    + `${hhmm(a.inicio)}.\n\n📍 ${ENDERECO}\n\nConfirma pra mim aqui? ${link}`);
+    + `${hhmm(a.inicio)}.\n\n📍 ${ENDERECO}\n\nConfirma pra mim aqui? ${link}\n\n⚠️ Sem resposta, o horário será cancelado.`);
 }
 
 function escolherPagamento(btn){
